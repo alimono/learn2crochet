@@ -1,0 +1,7 @@
+{
+  "name": "learn2crochet",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
