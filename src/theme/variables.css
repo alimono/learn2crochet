@@ -1,2 +1,29 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+
+.stitch-icon {
+    padding: 1rem;
+    font-size: 72px; 
+    stroke: #2f2f2f;
+    color: #2f2f2f;
+}
+
+.classic-square {
+    width: 50%;
+    height: auto;
+    color: #2f2f2f;
+}
+
+@media (prefers-color-scheme: dark) {
+    .stitch-icon {
+        stroke: #f6f8fc;
+        color: #f6f8fc;
+    }
+    .classic-square {
+        color: #f6f8fc;
+    }
+}
+
+.input-item {
+    padding: 1rem;
+}

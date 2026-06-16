@@ -1,7 +1,11 @@
 import { Redirect, Route } from 'react-router-dom';
-import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
+import { IonApp, IonRouterOutlet, IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
+import { homeOutline, cutOutline, flowerOutline } from 'ionicons/icons';
 import Home from './pages/Home';
+import Stitches from './pages/Stitches';
+import Projects from './pages/Projects';
+import LoginPage from './pages/Login';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -32,20 +36,47 @@ import '@ionic/react/css/palettes/dark.system.css';
 
 /* Theme variables */
 import './theme/variables.css';
+import SignUpPage from './pages/Signup';
 
 setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>
     <IonReactRouter>
-      <IonRouterOutlet>
+      <IonTabs>
+        <IonRouterOutlet>
+        <Redirect exact path="/" to="/home"/>
         <Route exact path="/home">
           <Home />
         </Route>
-        <Route exact path="/">
-          <Redirect to="/home" />
+        <Route exact path="/stitches">
+          <Stitches />
+        </Route>
+        <Route exact path="/projects">
+          <Projects />
+        </Route>
+        <Route exact path="/login">
+          <LoginPage />
+        </Route>
+        <Route exact path="/signup">
+          <SignUpPage />
         </Route>
       </IonRouterOutlet>
+      <IonTabBar slot="bottom">
+        <IonTabButton tab="home" href="/home">
+            <IonIcon icon={homeOutline} />
+            <IonLabel>Home</IonLabel>
+        </IonTabButton>
+        <IonTabButton tab="stitches" href="/stitches">
+            <IonIcon icon={cutOutline}/>
+            <IonLabel>Stitches</IonLabel>
+        </IonTabButton>
+        <IonTabButton tab="projects" href="/projects">
+            <IonIcon icon={flowerOutline}/>
+            <IonLabel>Projects</IonLabel>
+        </IonTabButton>
+      </IonTabBar>
+      </IonTabs>
     </IonReactRouter>
   </IonApp>
 );
