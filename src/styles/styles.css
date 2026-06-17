@@ -86,3 +86,8 @@
     gap: 0.75rem;
     margin-bottom: 1rem;
 }
+
+.search-error {
+    color: red;
+    padding: 0 16px;
+}
